@@ -1,0 +1,69 @@
+dataset:
+  name: demo
+  raw_dir: data/demo
+  cleaned_points: data/demo/demo_points.csv
+  processed_file: data/demo/demo_segment_dataset.pt
+  city: Demo City
+  graph_file: data/demo/demo.graphml
+  min_points: 5
+  max_points: 100
+  max_speed_kmh: 200
+  time_gap_minutes: 30
+  max_trajectories: null
+  road_graph_scope: matched_only
+model:
+  seq_len: 20
+  window_stride: 20
+  node_feat_dim: 5
+  gat_hidden_dim: 8
+  road_emb_dim: 12
+  gat_heads: 2
+  gat_dropout: 0.0
+  seg_emb_dim: 12
+  time_emb_dim: 4
+  day_emb_dim: 3
+  lstm_hidden_dim: 16
+  gen_lstm_layers: 1
+  dis_lstm_layers: 1
+  max_candidates: 8
+  allow_candidate_truncation: false
+  gumbel_tau: 0.8
+training:
+  train_ratio: 0.75
+  batch_size: 8
+  epochs: 1
+  lr_generator: 0.001
+  lr_discriminator: 0.001
+  adam_betas:
+  - 0.5
+  - 0.999
+  feature_matching_weight: 0.1
+  generator_grad_clip: 5.0
+  deterministic: true
+  drop_last: true
+  num_workers: 0
+  seed: 42
+  repeats:
+  - 42
+  max_train_samples: 32
+  privacy:
+    mode: disabled
+    target_epsilon: 5.0
+    target_delta: auto
+    max_grad_norm: 1.0
+    poisson_sampling: true
+    secure_mode: false
+    strict_prior_budget_fraction: 0.05
+    strict_feature_budget_fraction: 0.15
+    strict_feature_clip_norm: 1.0
+map_matching:
+  candidate_k: 5
+  search_radius_m: 100
+  sigma_z: 20
+  beta: 50
+  max_route_distance_m: 6000
+evaluation:
+  protocol: paired_conditioned
+  histogram_bins: 40
+  sample_generation: true
+  save_generated_sequences: false

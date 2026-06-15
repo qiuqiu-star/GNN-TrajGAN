@@ -1,0 +1,76 @@
+dataset:
+  name: porto
+  raw_dir: data/raw/porto
+  cleaned_points: data/processed/porto_cleaned_points.csv
+  processed_file: data/processed/porto_segment_dataset.pt
+  city: Porto, Portugal
+  graph_file: data/osm/porto_drive.graphml
+  bbox:
+  - 41.3
+  - 40.95
+  - -8.35
+  - -8.8
+  min_points: 10
+  max_points: 500
+  max_speed_kmh: 140
+  time_gap_minutes: 30
+  max_trajectories: null
+  road_graph_scope: full_osm
+model:
+  seq_len: 50
+  window_stride: 25
+  node_feat_dim: 5
+  gat_hidden_dim: 64
+  road_emb_dim: 128
+  gat_heads: 4
+  gat_dropout: 0.1
+  seg_emb_dim: 128
+  time_emb_dim: 32
+  day_emb_dim: 16
+  lstm_hidden_dim: 256
+  gen_lstm_layers: 2
+  dis_lstm_layers: 2
+  max_candidates: 64
+  allow_candidate_truncation: false
+  gumbel_tau: 0.8
+training:
+  train_ratio: 0.75
+  batch_size: 64
+  epochs: 100
+  lr_generator: 0.001
+  lr_discriminator: 0.001
+  adam_betas:
+  - 0.5
+  - 0.999
+  feature_matching_weight: 0.1
+  generator_grad_clip: 5.0
+  deterministic: true
+  drop_last: true
+  num_workers: 0
+  seed: 42
+  repeats:
+  - 42
+  - 3407
+  - 2026
+  max_train_samples: null
+  privacy:
+    mode: paper_dp
+    target_epsilon: 0.5
+    target_delta: auto
+    max_grad_norm: 1.0
+    poisson_sampling: true
+    secure_mode: false
+    strict_prior_budget_fraction: 0.05
+    strict_feature_budget_fraction: 0.15
+    strict_feature_clip_norm: 1.0
+map_matching:
+  candidate_k: 5
+  search_radius_m: 100
+  sigma_z: 20
+  beta: 50
+  max_route_distance_m: 6000
+evaluation:
+  protocol: paired_conditioned
+  histogram_bins: 40
+  sample_generation: true
+  save_generated_sequences: false
