@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Third-party data and derived artifacts
+data/raw/**
+data/osm/*.graphml
+data/osm/*.json
+data/processed/**
+!data/raw/DATASET_DOWNLOADS.md
+!data/osm/.gitkeep
+!data/processed/.gitkeep
+
+# Model and experiment outputs
+outputs/checkpoints/**
+outputs/generated/**
+outputs/results/**
+outputs/figures/**
+!outputs/checkpoints/.gitkeep
+!outputs/generated/.gitkeep
+!outputs/results/.gitkeep
+!outputs/figures/.gitkeep
+*.pt
+*.pth
+!data/demo/demo_segment_dataset.pt
+
+# Build
+build/
+dist/
